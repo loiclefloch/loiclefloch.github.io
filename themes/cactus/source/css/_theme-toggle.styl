@@ -369,3 +369,12 @@ header .meta, header .meta *
 
 .post .highlight
   border-left-color var(--color-accent-1-var)
+
+// Theme-aware images (diagrams exported once per theme).
+// Markdown: ![alt](diagram-light.svg#light) then ![alt](diagram-dark.svg#dark)
+// Each image is hidden while the other theme is active.
+html:not([data-theme="dark"]) img[src$="#dark"]
+  display none
+
+[data-theme="dark"] img[src$="#light"]
+  display none
