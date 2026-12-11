@@ -372,9 +372,12 @@ header .meta, header .meta *
 
 // Theme-aware images (diagrams exported once per theme).
 // Markdown: ![alt](diagram-light.svg#light) then ![alt](diagram-dark.svg#dark)
-// Each image is hidden while the other theme is active.
-html:not([data-theme="dark"]) img[src$="#dark"]
+// Each image is hidden while the other theme is active, along with its
+// figure wrapper so the caption is not shown twice.
+html:not([data-theme="dark"]) img[src$="#dark"],
+html:not([data-theme="dark"]) figure:has(> img[src$="#dark"])
   display none
 
-[data-theme="dark"] img[src$="#light"]
+[data-theme="dark"] img[src$="#light"],
+[data-theme="dark"] figure:has(> img[src$="#light"])
   display none
