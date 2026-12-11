@@ -5,7 +5,7 @@ permalink: /the-bottleneck-keeps-moving/
 category: Post mortem
 description: "Refactoring a legacy project with AI, rewriting it from scratch, then running a software factory: every time AI removed a bottleneck, another one appeared right behind it."
 lang: en
-toc_depth: 1
+toc_depth: 2
 tags: [ai, agents, legacy, spec-driven-development, software-factory]
 ---
 
@@ -95,7 +95,6 @@ def test_weekly_schedule_with_night_shift(client, db):
 
 The refactor cycle for the whole application was:
 ![The refactor loop](/images/the-bottleneck-keeps-moving/refactor-loop-light.svg#light) ![The refactor loop](/images/the-bottleneck-keeps-moving/refactor-loop-dark.svg#dark)
-Document behavior → review → generate characterization tests documentation → review → generate tests → review code & golden outputs → refactor behind the tests → review the new code.
 
 We asked the agent to generate the documentation of this specific endpoint: what it did, and every business rule it could find.
 While we, as humans, had a hard time figuring it out by looking at the code (it would take days and a lot of headaches), the agent was able to do it in a matter of minutes.
@@ -281,11 +280,10 @@ This refinement step is crucial: agents tend to overdo it and implement things w
 
 Before AI, we built incrementally, through usable MVP increments, like Henrik Kniberg's famous [skateboard-to-car drawing](https://blog.crisp.se/2016/01/25/henrikkniberg/making-sense-of-mvp):  
 
-![Henrik Kniberg's MVP drawing: not a wheel, then a chassis, then a car, but a skateboard, a scooter, a bike, a motorcycle and a car, each one usable](/images/the-bottleneck-keeps-moving/image-130.png)
-*Illustration by Henrik Kniberg.*
+![Henrik Kniberg's MVP drawing: every step is usable](/images/the-bottleneck-keeps-moving/image-130.png)
 
 With AI, we ask for a car and get… a UFO: 
-![With AI, you ask for a car and, 20 minutes later, get a UFO with dark mode, a plugin system, 3 microservices, 12 languages and stuff nobody asked for](/images/the-bottleneck-keeps-moving/image-131.png)
+![With AI, you ask for a car and get a UFO](/images/the-bottleneck-keeps-moving/image-131.png)
 
 We have to take extra care that what gets implemented is the right thing. An agent is a tool: it may be smarter than me, but when it implements, it does exactly what it's told and fills every gap in the spec with its own guesses. We review the specifications and keep our critical thinking on. Otherwise, we could quickly end up with a messy codebase, or endless back-and-forth.
 
@@ -328,7 +326,6 @@ We can develop so much faster that we were able to build our own factory from th
 #### Inside the factory: from customer call to changelog
 
 ![The Factory pipeline](/images/the-bottleneck-keeps-moving/factory-pipeline-light.svg#light) ![The Factory pipeline](/images/the-bottleneck-keeps-moving/factory-pipeline-dark.svg#dark)
-Discover → Spec → Build → Test → Review → Release → Operate
 
 **Discover.** The flow starts after a call with a customer. We give the transcript to the Factory. It pinpoints any feature requests and ideas, compares them with our existing data and suggests:
 - creating new items in our backlog 
@@ -336,8 +333,7 @@ Discover → Spec → Build → Test → Review → Release → Operate
 
 The team can review the ideas once in a while and decide what to do with them: move them to the backlog, keep them as ideas for later or mark them as "won't do".
 
-![Ideas extracted from a customer call, each one sorted in a click](/images/the-bottleneck-keeps-moving/factory-discover.webp)
-*Ideas extracted from a customer call, each one sorted in a click (example data).*
+![Ideas extracted from a customer call, each one sorted in a click (example data)](/images/the-bottleneck-keeps-moving/factory-discover.webp)
 
 **Spec.** Once an item is on the backlog, we can write the specs, backed by our agent skills. The specs follow a template set by the team. The most important section is the list of acceptance criteria. The criteria are reviewed and validated by the team. The Factory extracts them to make sure that the code implements them correctly and that we have tests for each one.
 Any time the Factory sees a new term, it asks us if it should be added to our glossary. It is what Domain-Driven Design calls the ubiquitous language: one vocabulary shared by the team, the specs and the code. We started from one of [Matt Pocock's skills](https://github.com/mattpocock/skills).
@@ -345,16 +341,14 @@ Any time the Factory sees a new term, it asks us if it should be added to our gl
 Designs are attached to the spec as Figma links or imported images, so the agent builds from the actual mockups and not from a description of them.
 Finally, anyone can review the specs and leave comments.
 
-![A spec with its acceptance criteria, commented by the team and by the agent](/images/the-bottleneck-keeps-moving/factory-spec-review.webp)
-*A spec with its acceptance criteria, commented by the team and by the agent (example data).*
+![A spec with its acceptance criteria, commented by the team and by the agent (example data)](/images/the-bottleneck-keeps-moving/factory-spec-review.webp)
 
 **Build.** Then we can start the implementation step.
 The team can run the development on the Factory. The developers tend to prefer doing it locally, by force of habit. Both ways are supported. The Factory comes with a CLI tool and skills for the developers, from running a ticket locally to creating tickets directly from our agent.
 
 During the development phase, the Factory records the decisions the agent made so they can be reviewed by the team. That way, there is no implicit decision made by the agent that we are not aware of. We track how we respond to them, so that the system can learn from it. 
 
-![The decisions the agent made during the build, waiting for our review](/images/the-bottleneck-keeps-moving/factory-decisions.webp)
-*The decisions the agent made during the build, waiting for our review (example data).*
+![The decisions the agent made during the build, waiting for our review (example data)](/images/the-bottleneck-keeps-moving/factory-decisions.webp)
 
 This is an important design point of the Factory: whenever we can, we integrate the agents with our system through MCP. We want to have as many deterministic processes as possible. The flow itself is code, not a prompt: the Factory decides what the next step is, and the agent only does the work inside that step, reading and writing through MCP tools. The agent is fully integrated with the system.
 
@@ -364,26 +358,22 @@ To improve testability, the Factory generates SQL fixture scripts to create the 
 Each feature has its own frontend previews, allowing the testers and the agent to test the UI directly for this specific feature.
 
 **Review.** We cannot review all the code that is generated, but we still need to make sure that the implementation is correct. For every PR, the Factory attaches evidence: screenshots of each changed screen, test results mapped to each acceptance criterion.
-![Each acceptance criterion with the test case that proves it](/images/the-bottleneck-keeps-moving/factory-criteria.webp)
-*Each acceptance criterion with the test case that proves it (example data).*
+![Each acceptance criterion with the test case that proves it (example data)](/images/the-bottleneck-keeps-moving/factory-criteria.webp)
 
 A review guide of the feature is generated, with all the important parts that we should look at as reviewers and the questions and remarks raised by the AI review step. That AI review is done by a different model than the one that wrote the code, so that it does not grade its own work.
 Someone must answer them before the pull request is validated. Who that is depends on the risk level of the change (see below).
 
-![The review guide written by the agent, with the risk level of the feature](/images/the-bottleneck-keeps-moving/factory-review.jpg)
-*The review guide written by the agent, with the risk level of the feature (example data).*
+![The review guide written by the agent, with the risk level of the feature (example data)](/images/the-bottleneck-keeps-moving/factory-review.jpg)
 
 Review is not only for developers reading the code. We make the review easier to do by not looking at the code directly but building UI around it.
 For example, one page lists every user-facing text a feature changes, so the Product team can review the copy without opening a diff.
-![The copy review page: every user-facing text, without opening a diff](/images/the-bottleneck-keeps-moving/factory-copy.webp)
-*The copy review page: every user-facing text, without opening a diff (example data).*
+![The copy review page: every user-facing text, without opening a diff (example data)](/images/the-bottleneck-keeps-moving/factory-copy.webp)
 
 A factory produces far more pull requests than a team used to, and some of them are not even started by a person but by an automation: an error report, a support ticket. In [Why Software Factories Fail](https://x.com/dexhorthy/article/2080697380379427275), Dex Horthy has a name for a factory that only knows how to accelerate: a "slop cannon". And bad code in a repository leads agents to write more bad code. So the Factory needs brakes as much as it needs an engine.
 
 Depending on which part of the code has been modified, the Factory hints at whether we should do a thorough review or not. It can even merge by itself if it is only a wording change. This risk is calculated by deterministic rules first; an LLM can then raise the level, never lower it.
 
-![The risk report of a feature: what cannot be undone, and in which order to deploy](/images/the-bottleneck-keeps-moving/factory-risk.webp)
-*The risk report of a feature: what cannot be undone, and in which order to deploy (example data).*
+![The risk report of a feature: what cannot be undone, and in which order to deploy (example data)](/images/the-bottleneck-keeps-moving/factory-risk.webp)
 
 | Signal | Example | Result |
 | --- | --- | --- |
@@ -407,8 +397,7 @@ When we are ready to go, the Factory bumps the versions, lists the features that
 
 **Operate.** After the deployment, it generates a changelog per customer, highlighting what matters most to them, and publishes it on their Jayne dashboard.
 
-![The changelog entries before publication, with a preview per customer](/images/the-bottleneck-keeps-moving/factory-changelog.webp)
-*The changelog entries before publication, with a preview per customer (example data).*
+![The changelog entries before publication, with a preview per customer (example data)](/images/the-bottleneck-keeps-moving/factory-changelog.webp)
 
 The Factory became our control tower: it is connected to our production environment to create the changelog, manage the feature flags and follow the support tickets created by our customers.
 
