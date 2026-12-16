@@ -1,4 +1,6 @@
 ---
 title: Newsletter
-layout: newsletter-list
+layout: redirect
+redirect_to: /categories/newsletter/
+sitemap: false
 ---

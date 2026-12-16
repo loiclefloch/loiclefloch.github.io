@@ -1,6 +1,10 @@
 <head>
     <!-- so meta -->
     <meta charset="utf-8">
+    <% if (page.redirect_to) { %>
+      <meta http-equiv="refresh" content="0; url=<%- url_for(page.redirect_to) %>">
+      <link rel="canonical" href="<%- full_url_for(page.redirect_to) %>">
+    <% } %>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />

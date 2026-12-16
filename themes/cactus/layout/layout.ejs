@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html<%= config.language ? " lang=" + config.language.substring(0, 2) : ""%>>
+<html lang="<%= (page.lang || config.language || 'en').substring(0, 2) %>">
 <%- partial('_partial/head') %>
 <body class="max-width mx-auto px3 <%- theme.direction -%>">
     <%- partial('_partial/theme_toggle') %>

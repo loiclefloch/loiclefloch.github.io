@@ -5,6 +5,7 @@ permalink: /the-bottleneck-keeps-moving/
 category: Post mortem
 description: "Refactoring a legacy project with AI, rewriting it from scratch, then running a software factory: every time AI removed a bottleneck, another one appeared right behind it."
 lang: en
+image: /images/the-bottleneck-keeps-moving/og.png
 toc_depth: 2
 tags: [ai, agents, legacy, spec-driven-development, software-factory]
 ---

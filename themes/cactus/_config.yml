@@ -15,11 +15,11 @@ direction: ltr
 # languages/*.yml
 nav:
   home: /
-  Subscribe: /subscribe
+  subscribe: /subscribe
   #  Articles: /archives/
-  A propos: /about/
+  about: /about/
 #  Projets: https://github.com/loiclefloch
-  Rechercher: /search/
+  search: /search/
 
 # Links to your social media accounts.
 # The 'icon' keys should correspond to Fontawesome icon names
@@ -34,6 +34,9 @@ social_links:
     link: http://github.com/loiclefloch
   - icon: bluesky
     link: https://bsky.app/profile/loiclefloch.dev
+  - icon: rss
+    label: RSS
+    link: /atom.xml
 
 # Customize the overview with displaying a tagcloud on the index page.
 # Options: https://hexo.io/docs/helpers.html#tagcloud
