@@ -1,0 +1,47 @@
+# Settings of the /blogroll/ page. The list itself is computed at build time from
+# the links of the newsletter issues: see themes/cactus/scripts/blogroll.js.
+
+# A site is listed once it has been linked in this many different issues.
+min_issues: 4
+
+# Display names, by domain (without "www."). A site without a name shows its domain.
+names:
+  anthropic.com: Anthropic
+  blog.bytebytego.com: ByteByteGo
+  blog.cloudflare.com: The Cloudflare Blog
+  blog.gitbutler.com: Butler's Log (GitButler)
+  blog.octo.com: OCTO Talks
+  bun.com: Bun
+  devblogs.microsoft.com: Microsoft DevBlogs
+  expo.dev: Expo
+  github.blog: The GitHub Blog
+  martinfowler.com: Martin Fowler
+  newsletter.eng-leadership.com: Engineering Leadership
+  newsletter.posthog.com: build mode (PostHog)
+  newsletter.pragmaticengineer.com: The Pragmatic Engineer
+  obsidian.md: Obsidian
+  openai.com: OpenAI
+  react.dev: React
+  refactoringenglish.com: Refactoring English
+  remix.run: Remix
+  romainlanz.com: Romain Lanz
+  seangoedecke.com: Sean Goedecke
+  shopify.engineering: Shopify Engineering
+  tanstack.com: TanStack
+  tkdodo.eu: TkDodo
+
+# Platforms and shops: many authors behind one domain, so not a blog to follow.
+ignore:
+  - bsky.app
+  - gist.github.com
+  - github.com
+  - linkedin.com
+  - linktr.ee
+  - loiclefloch.fr
+  - medium.com
+  - open.spotify.com
+  - publication.octo.com
+  - reddit.com
+  - techcrunch.com
+  - x.com
+  - youtube.com

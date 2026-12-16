@@ -1,0 +1,12 @@
+<section id="blogroll" class="e-content">
+    <h1>Blogroll</h1>
+    <p>The blogs and newsletters I link to the most in <a href="/categories/newsletter/">my monthly newsletter</a>. The list updates itself with each new issue.</p>
+    <ul class="my-4">
+        <% blogroll().forEach(function (site) { %>
+            <li>
+                <a href="<%- site.url %>" target="_blank" rel="noopener"><%= site.name %></a>
+                <span>· in <%= site.issues %> issues, last in <a href="<%- url_for(site.latest.path) %>"><%= date(site.latest.date, 'MMMM YYYY') %></a></span>
+            </li>
+        <% }) %>
+    </ul>
+</section>
