@@ -1,0 +1,5 @@
+<div class="mascot-crew">
+  <% ['patch-happy', 'turbo-happy', 'marguerite-happy', 'moka-skeptical', 'carton-neutral', 'ronron-sleepy'].forEach(function (mascot) { var parts = mascot.split('-') %>
+    <%- partial('_partial/mascot', { name: parts[0], mood: parts[1], say: '', class_name: '' }) %>
+  <% }) %>
+</div>

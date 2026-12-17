@@ -1,0 +1,95 @@
+.mascot
+  display: flex
+  align-items: center
+  gap: 18px
+
+  img
+    flex: none
+    width: 120px
+    height: auto
+    margin: 0
+
+  .mascot-say
+    position: relative
+    max-width: 15rem
+    margin: 0
+    padding: 8px 14px
+    border: 2px solid #1a2e26
+    border-radius: 14px
+    background: #fff
+    color: #1a2e26
+    font-size: .85rem
+    font-weight: 600
+    line-height: 1.35
+    text-wrap: balance
+    opacity: 1
+
+    &:after
+      content: ""
+      position: absolute
+      top: 50%
+      right: -7px
+      width: 10px
+      height: 10px
+      border: solid #1a2e26
+      border-width: 2px 2px 0 0
+      background: #fff
+      transform: translateY(-50%) rotate(45deg)
+
+// Le trait des dessins est vert très foncé : sur fond sombre, un liseré clair façon autocollant le détache.
+[data-theme="dark"] .mascot img
+  filter: drop-shadow(1.5px 0 0 #f0f5f2) drop-shadow(-1.5px 0 0 #f0f5f2) drop-shadow(0 1.5px 0 #f0f5f2) drop-shadow(0 -1.5px 0 #f0f5f2)
+
+// Posée sur le bord haut de l'encart newsletter
+.newsletter-signup
+  position: relative
+
+  .mascot-on-card
+    position: absolute
+    right: 24px
+    bottom: 100%
+    margin-bottom: -4px
+
+.newsletter-signup:has(.mascot-on-card)
+  margin-top: 130px
+
+.mascot-center
+  justify-content: center
+  margin: 24px 0
+
+  img
+    width: 170px
+
+// Titre des pages catégorie : la mascotte est debout sur le trait
+.archive-header
+  display: flex
+  flex-wrap: wrap
+  align-items: flex-end
+  justify-content: space-between
+  gap: 8px 24px
+  margin: 0 0 24px 16px // #archive est décalé de -16px
+  border-bottom: 2px solid var(--color-accent-1-var)
+
+  h1
+    margin: 0
+    padding-bottom: 8px
+
+  .mascot
+    margin-left: auto
+
+    img
+      width: 100px
+      margin-bottom: -1px
+
+// À propos : l'équipe au complet, debout sur un trait
+.mascot-crew
+  display: flex
+  justify-content: center
+  align-items: flex-end
+  gap: clamp(4px, 1.5vw, 10px)
+  margin: 2rem 0
+  border-bottom: 2px solid var(--color-accent-1-var)
+
+  .mascot img
+    width: clamp(40px, 13vw, 66px)
+    margin-bottom: -1px

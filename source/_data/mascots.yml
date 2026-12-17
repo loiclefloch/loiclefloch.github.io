@@ -1,0 +1,40 @@
+# The mascots of my slides, reused on the site.
+# Drawings: themes/cactus/source/images/mascots/<mascot>-<mood>.svg
+
+# Header of the category pages, by category name.
+# label is optional (default: the category name). A category missing here gets a title without a mascot.
+categories:
+  newsletter:
+    label: Newsletter
+    mascot: ronron
+    mood: sleepy
+    say: One email a month. I nap the rest of the time.
+  blog-octo:
+    label: Blog Octo
+    mascot: marguerite
+    mood: happy
+    say: Written with my Octo hat on.
+  Post mortem:
+    mascot: moka
+    mood: skeptical
+    say: So, what did we learn?
+  Talks:
+    mascot: carton
+    mood: happy
+    say: Front row, box included.
+  Tools:
+    mascot: turbo
+    mood: happy
+    say: One more tool, I promise.
+  TIL:
+    mascot: turbo
+    mood: surprised
+    say: Wait, it does that?
+  Publications:
+    mascot: marguerite
+    mood: proud
+    say: Fresh off the press.
+  Podcast:
+    mascot: patch
+    mood: happy
+    say: Headphones on.

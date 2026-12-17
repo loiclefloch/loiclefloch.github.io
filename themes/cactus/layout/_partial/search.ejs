@@ -3,5 +3,8 @@
     <input type="text" class="search-input" id="search-input" placeholder="<%= __('search.search') %>">
   </form>
   <div id="search-result"></div>
-  <p class="search-no-result"><%= __('search.no_results') %></p>
+  <div class="search-no-result">
+    <p><%= __('search.no_results') %></p>
+    <%- partial('_partial/mascot', { name: 'moka', mood: 'skeptical', say: 'I checked twice.', class_name: 'mascot-center' }) %>
+  </div>
 </section>

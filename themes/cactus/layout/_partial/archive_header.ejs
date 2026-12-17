@@ -1,0 +1,14 @@
+<%# Titre des pages catégorie (avec sa mascotte, voir source/_data/mascots.yml) et tag. %>
+<% if (is_category()) { %>
+  <% var header = site.data.mascots.categories[page.category] || {} %>
+  <header class="archive-header">
+    <h1><%= header.label || page.category %></h1>
+    <% if (header.mascot) { %>
+      <%- partial('_partial/mascot', { name: header.mascot, mood: header.mood, say: header.say, class_name: '' }) %>
+    <% } %>
+  </header>
+<% } else if (is_tag()) { %>
+  <header class="archive-header">
+    <h1>#<%= page.tag %></h1>
+  </header>
+<% } %>

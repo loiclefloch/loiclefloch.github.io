@@ -1,0 +1,5 @@
+<%# Mascottes du talk. name et mood : voir source/images/mascots. say (bulle) et class_name sont facultatifs. %>
+<div class="mascot <%= locals.class_name || '' %>">
+  <% if (locals.say) { %><p class="mascot-say"><%= say %></p><% } %>
+  <img src="<%- url_for('/images/mascots/' + name + '-' + mood + '.svg') %>" alt="" width="120" />
+</div>
